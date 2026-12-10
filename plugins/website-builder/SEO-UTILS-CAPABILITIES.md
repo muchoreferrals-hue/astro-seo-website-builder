@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-11-25 — covered through **v2.18.0** (reviewed v2.6.0–v2.18.0).
+**Last reviewed:** 2026-12-10 — covered through **v2.19.1** (reviewed v2.19.0–v2.19.1).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -29,6 +29,27 @@ data from this bug.
 ---
 
 ## Highest-value capabilities to actually use
+
+### Site Audit — on-demand & scheduled technical SEO crawls (v2.19.0, Chrome rendering over Remote Access v2.19.1)
+A new top-level tool under Your Sites: crawls a site from your own computer (no page
+credits consumed), checks roughly 110 SEO issues and 35 accessibility hints, and ranks
+fixes by estimated cost — the ranking uses Search Console, GA4, or Log File Analysis data
+when those are connected. Supports scheduled crawls with light checks in between, and new
+Automation triggers (Crawl Completed, Alerts) that can email, call a webhook, or export a
+PDF. AI features: plain-English crawl summaries, drafted fixes for titles/meta
+descriptions/H1s/alt text, custom AI checks, and topic clusters (list/pagination pages are
+excluded from clustering as of v2.19.1). An audit crawl can also refresh GSC Internal
+Links, and the Indexing page / Log File Analysis show a status line from the newest crawl.
+
+**Why it matters:** this is the first all-in-one technical crawl built into SEO Utils, and
+it costs nothing beyond compute (no DataForSEO/page credits). On a 5–15 page site it's a
+fast way to catch the boring stuff that quietly caps rankings — missing/duplicate titles,
+broken internal links, missing alt text, slow pages — before spending any credit on
+keyword or rank work. Ranking fixes against real GSC/GA4 traffic means effort goes to
+pages that actually matter, which counts more on a small site with no budget to fix
+everything. Not yet wired into the build process below — worth adding as an early
+pre-launch check alongside GSC Internal Links, and again in STEP 15 ongoing work on a
+schedule to catch regressions.
 
 ### GMB Rank Tracker — Google Business Profile performance data & alerts (v2.18.0)
 Connect a Google account and GMB Rank Tracker shows live Business Profile results next to
@@ -114,6 +135,16 @@ result to hold than general Google Maps placement. Until now GMB Rank Tracker co
 confirm Maps position. Check Local Pack position specifically on every GMB Progress check
 going forward — a site can look strong on Maps while still missing the 3-pack that actually
 drives local calls.
+
+### GMB Rank Tracker — add businesses hidden from name search (v2.19.0)
+Add a business to Google Business Reviews tracking by its Google Maps link, CID, or Place
+ID. Name search also now lists businesses that hide their address.
+
+**Why it matters:** many of the small home-based service businesses Andy's sites compete
+with (pet waste removal, lawn care, handyman, etc.) run as service-area businesses that
+hide their storefront address on their Google Business Profile — those used to be hard or
+impossible to pull into grid tracking by name search alone. This closes that blind spot for
+exactly the kind of competitor a rank-and-rent site is built to outrank in the map pack.
 
 ### Rank-result "poisoning" re-check (v2.12.0, opt-in verification extended v2.17.0, pricing change v2.18.0)
 Automatically flags and re-checks rank results that look corrupted or personalized
@@ -239,6 +270,14 @@ data for a page looks thin or wrong, re-crawl it rather than trusting an old cra
   completed" automation trigger that can export it, email it, or call a webhook. Same
   caveat as AI Visibility above: matters once a site has brand-name recognition worth
   tracking in AI answers, not for a brand-new rank-and-rent site.
+- **Search Console Performance — Organic positions / Organic pages cards** (v2.19.0) — free
+  charts breaking down query/page counts by position band over time, with drill-down into
+  the queries or pages behind any point. A cheap secondary read on whether a site's overall
+  position distribution is improving, alongside the existing GSC Rank Tracker.
+- **Organic Rank Tracker — no more 24-hour stalls on partial results** (v2.19.1) — when
+  DataForSEO returns only part of a result, the check now ends promptly and the run log
+  explains why, instead of waiting out the full 24-hour window. Reliability/speed fix only;
+  expect faster failures, no change in how results are used.
 - **GA4 Traffic integration** (v2.15.0) — syncs Google Analytics 4 (all channels, not just
   organic) into Your Sites: sessions, key events, and revenue by channel/source/month vs. an
   earlier period. The GSC Rank Tracker now shows sessions and key events per keyword's page,
