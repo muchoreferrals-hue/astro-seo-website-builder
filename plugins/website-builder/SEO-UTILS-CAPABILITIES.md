@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-12-10 — covered through **v2.19.1** (reviewed v2.19.0–v2.19.1).
+**Last reviewed:** 2026-12-13 — covered through **v2.19.2** (reviewed v2.19.2).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -40,6 +40,8 @@ PDF. AI features: plain-English crawl summaries, drafted fixes for titles/meta
 descriptions/H1s/alt text, custom AI checks, and topic clusters (list/pagination pages are
 excluded from clustering as of v2.19.1). An audit crawl can also refresh GSC Internal
 Links, and the Indexing page / Log File Analysis show a status line from the newest crawl.
+As of v2.19.2, AI apps/MCP actions can read a crawl's Site Audit link suggestions (ranked
+most-similar-page first) and turn them directly into an internal linking plan.
 
 **Why it matters:** this is the first all-in-one technical crawl built into SEO Utils, and
 it costs nothing beyond compute (no DataForSEO/page credits). On a 5–15 page site it's a
@@ -47,9 +49,11 @@ fast way to catch the boring stuff that quietly caps rankings — missing/duplic
 broken internal links, missing alt text, slow pages — before spending any credit on
 keyword or rank work. Ranking fixes against real GSC/GA4 traffic means effort goes to
 pages that actually matter, which counts more on a small site with no budget to fix
-everything. Not yet wired into the build process below — worth adding as an early
-pre-launch check alongside GSC Internal Links, and again in STEP 15 ongoing work on a
-schedule to catch regressions.
+everything. The v2.19.2 auto-generated internal linking plan is a direct shortcut for the
+internal-linking work already flagged as high-value below — no need to manually read crawl
+output and guess which pages should link to which. Not yet wired into the build process
+below — worth adding as an early pre-launch check alongside GSC Internal Links, and again
+in STEP 15 ongoing work on a schedule to catch regressions.
 
 ### GMB Rank Tracker — Google Business Profile performance data & alerts (v2.18.0)
 Connect a Google account and GMB Rank Tracker shows live Business Profile results next to
@@ -217,6 +221,13 @@ the sitemap itself is broken or missing.
 saved Chrome error pages as if they were real page text and deleted the links a page had
 previously been found to have, instead of keeping the last good crawl. If GSC Internal Links
 data for a page looks thin or wrong, re-crawl it rather than trusting an old crawl.
+
+**Historical defect, now fixed (v2.19.2):** IndexNow's Bing check could mark a URL "Not
+indexed" simply because Bing had rate-limited the shared API key, not because Bing actually
+hadn't indexed it — a false negative on exactly the signal STEP 16 step 4 uses to confirm a
+page got picked up. Bing checks now keep the URL's last real status instead, and requests
+are paced across sites sharing a key. If an IndexNow "Not indexed" result looked surprising
+before Dec 10, 2026, re-check it rather than treating it as a real indexing failure.
 
 ---
 
