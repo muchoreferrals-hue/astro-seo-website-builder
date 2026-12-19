@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-12-13 — covered through **v2.19.2** (reviewed v2.19.2).
+**Last reviewed:** 2026-12-19 — covered through **v2.20.2** (reviewed v2.20.0, v2.20.1, v2.20.2).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -26,6 +26,16 @@ keyword or SERP call rather than relying on a default. If any keyword or SERP da
 before Nov 24, 2026 looks off for a Canadian market, re-check it — it may be mislabeled US
 data from this bug.
 
+**Organic Rank Tracker / live SERP lookups on DataForSEO now always pay for poisoned-result
+verification — this is no longer an opt-in cost.** As of v2.20.0, DataForSEO turns its
+poisoned-results check on by default for every account from Dec 21, 2026, so SEO Utils removed
+the opt-in toggles ("Let DataForSEO fix poisoned results" and "Verify live SERP lookups") —
+there's no off switch left at the DataForSEO level. Every Organic Rank Tracker run and every
+live SERP lookup on DataForSEO now bills one extra results page per keyword automatically.
+This digest previously advised keeping that check "strictly opt-in, per-keyword" to control
+cost; that advice no longer applies — budget every DataForSEO-backed rank check going forward
+as if this surcharge is already included, on every project.
+
 ---
 
 ## Highest-value capabilities to actually use
@@ -41,7 +51,8 @@ descriptions/H1s/alt text, custom AI checks, and topic clusters (list/pagination
 excluded from clustering as of v2.19.1). An audit crawl can also refresh GSC Internal
 Links, and the Indexing page / Log File Analysis show a status line from the newest crawl.
 As of v2.19.2, AI apps/MCP actions can read a crawl's Site Audit link suggestions (ranked
-most-similar-page first) and turn them directly into an internal linking plan.
+most-similar-page first) and turn them directly into an internal linking plan. v2.20.0 added
+broken internal/external image checks (srcset and lazy-loaded images included).
 
 **Why it matters:** this is the first all-in-one technical crawl built into SEO Utils, and
 it costs nothing beyond compute (no DataForSEO/page credits). On a 5–15 page site it's a
@@ -53,7 +64,13 @@ everything. The v2.19.2 auto-generated internal linking plan is a direct shortcu
 internal-linking work already flagged as high-value below — no need to manually read crawl
 output and guess which pages should link to which. Not yet wired into the build process
 below — worth adding as an early pre-launch check alongside GSC Internal Links, and again
-in STEP 15 ongoing work on a schedule to catch regressions.
+in STEP 15 ongoing work on a schedule to catch regressions. **Two v2.20.x fixes matter for
+trusting the prioritization itself:** a site crawled under both http and https (or any
+two-root setup) was double-counting that page's GSC/GA4 traffic in Structure › Folders,
+skewing which fixes looked highest-value (fixed v2.20.2); and an orphan URL that was just a
+parameter variant of a linked page (e.g. `/?s=lamp`) could wrongly inherit that page's
+traffic and jump to the top of "Fix these first" (fixed v2.20.0). If an older crawl's
+prioritization looked off, re-run it rather than trusting the ranking as-is.
 
 ### GMB Rank Tracker — Google Business Profile performance data & alerts (v2.18.0)
 Connect a Google account and GMB Rank Tracker shows live Business Profile results next to
@@ -112,7 +129,10 @@ Shares scraped SERP results between keywords differing only in word order, cutti
 
 **Why it matters:** clustering runs get cheaper, so clustering a wider keyword set is more
 affordable. Local keyword sets are full of word-order variants ("pet waste removal keswick"
-vs "keswick pet waste removal").
+vs "keswick pet waste removal"). **As of v2.20.0, it got cheaper again:** SERP Clustering (and
+Content Struct) now fetch DataForSEO's plain Google Web results instead of paying for
+DataForSEO's new forced poisoned-results check (see Surface globally above) — one of the few
+DataForSEO-backed tools that dodges that new standing cost.
 
 ### GSC Rank Tracker (v2.10.0, built out through v2.14.2)
 A new rank tracker built on Search Console data instead of DataForSEO scraping: daily
@@ -150,7 +170,7 @@ hide their storefront address on their Google Business Profile — those used to
 impossible to pull into grid tracking by name search alone. This closes that blind spot for
 exactly the kind of competitor a rank-and-rent site is built to outrank in the map pack.
 
-### Rank-result "poisoning" re-check (v2.12.0, opt-in verification extended v2.17.0, pricing change v2.18.0)
+### Rank-result "poisoning" re-check (v2.12.0, opt-in verification extended v2.17.0, pricing change v2.18.0, forced on by DataForSEO v2.20.0)
 Automatically flags and re-checks rank results that look corrupted or personalized
 (poisoned) instead of accepting them as-is. v2.17.0 adds an opt-in, paid extension of this:
 the Organic Rank Tracker can check each fetched results page against Google's own Web
@@ -167,7 +187,10 @@ double-checking (e.g. a sudden unexplained jump/drop before telling Andy about i
 it on for every tracker/lookup adds real credit cost for marginal benefit on small sites.
 **As of v2.18.0 this got more expensive:** the live verification includes converting
 Google's redirect links, which DataForSEO starts billing separately from Nov 30, 2026
-($0.004/keyword at depth 100) — keep it strictly opt-in, per-keyword, not a standing setting.
+($0.004/keyword at depth 100). **As of v2.20.0 it's no longer optional at all:** DataForSEO
+turns this check on for everyone from Dec 21, 2026, so SEO Utils removed the opt-in toggle
+entirely — every Organic Rank Tracker run and live SERP lookup on DataForSEO now carries this
+extra cost automatically, on every project (see Surface globally above).
 
 ---
 
@@ -229,10 +252,32 @@ page got picked up. Bing checks now keep the URL's last real status instead, and
 are paced across sites sharing a key. If an IndexNow "Not indexed" result looked surprising
 before Dec 10, 2026, re-check it rather than treating it as a real indexing failure.
 
+**Historical defect, now fixed (v2.20.1):** the Google Business Reviews Fetcher's scheduled
+interval never actually ran — every fetch was manual regardless of the interval set, so
+review data on a tracked business was only ever as fresh as the last manual pull. The update
+also turned off any schedule that wasn't set by the account owner (e.g. set by an AI app or a
+team member), so re-set the interval on any business where fresh review data matters.
+
+**Historical defect, briefly present, now fixed (v2.20.0 → v2.20.2):** Google cut signed-out
+search results to 30 per query on Dec 16, 2026, so for about two days DataForSEO-backed checks
+— including the Organic Rank Tracker — could show a keyword ranked past position 30 as lost or
+not-ranked, when it had simply fallen outside what the shortened search could see. Google
+restored full-depth results on Dec 18, and SEO Utils auto-corrected the affected stored days
+with nothing re-fetched or re-charged. No action needed, but it explains any rank data from
+Dec 16–17, 2026 that looked like a sudden, unexplained drop below position 30.
+
 ---
 
 ## Lower priority / situational
 
+- **AI Search in Search Console** (v2.20.0) — a new tab next to Performance showing Google's
+  own figures for the site's presence in AI Overviews and AI Mode (clicks, impressions, CTR,
+  share of totals) by page/country/device/date, backfilled to May 18, 2026 on first sync. Free
+  (no DataForSEO credit). Unlike AI Visibility below (which tracks brand-name mentions in AI
+  chat answers), this is the site's own pages' real click/impression data from Google itself —
+  worth a glance once a site has meaningful GSC traffic, as a free secondary signal alongside
+  the existing Organic positions/pages cards. A brand-new site with low query volume won't show
+  much here yet.
 - **AI Visibility** (v2.8.0, agent actions v2.10.0, exports/client report v2.9.0) — tracks
   brand/business share of voice in AI chat answers (ChatGPT, Gemini, etc.) against named
   competitors. More useful for established brands people ask AI assistants about by name
