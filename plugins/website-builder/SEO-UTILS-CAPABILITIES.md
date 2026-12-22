@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-12-19 — covered through **v2.20.2** (reviewed v2.20.0, v2.20.1, v2.20.2).
+**Last reviewed:** 2026-12-22 — covered through **v2.20.3** (reviewed v2.20.3).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -266,18 +266,43 @@ restored full-depth results on Dec 18, and SEO Utils auto-corrected the affected
 with nothing re-fetched or re-charged. No action needed, but it explains any rank data from
 Dec 16–17, 2026 that looked like a sudden, unexplained drop below position 30.
 
+**Historical defect, now fixed (v2.20.3):** a scheduled Organic Rank Tracker DataForSEO run
+could start — and get billed — against a report's stale configuration: a schedule you'd just
+disabled, keywords you'd just changed, or a report you'd deleted or moved. If a DataForSEO
+charge looked unexplained right around editing a schedule or report before Dec 21, 2026, this
+is why.
+
+**Worth knowing (v2.20.3):** SEO Utils' own MCP server config for URL/HTTP-based AI apps was
+missing its transport name, which made Claude Code skip the server entirely instead of
+connecting to it — fixed now. Relevant if an SEO Utils MCP connection from Claude Code ever
+silently failed to show up as usable.
+
 ---
 
 ## Lower priority / situational
 
-- **AI Search in Search Console** (v2.20.0) — a new tab next to Performance showing Google's
-  own figures for the site's presence in AI Overviews and AI Mode (clicks, impressions, CTR,
-  share of totals) by page/country/device/date, backfilled to May 18, 2026 on first sync. Free
-  (no DataForSEO credit). Unlike AI Visibility below (which tracks brand-name mentions in AI
-  chat answers), this is the site's own pages' real click/impression data from Google itself —
-  worth a glance once a site has meaningful GSC traffic, as a free secondary signal alongside
-  the existing Organic positions/pages cards. A brand-new site with low query volume won't show
-  much here yet.
+- **AI Search in Search Console** (v2.20.0, alerts & opportunity signal v2.20.3) — a new tab
+  next to Performance showing Google's own figures for the site's presence in AI Overviews and
+  AI Mode (clicks, impressions, CTR, share of totals) by page/country/device/date, backfilled
+  to May 18, 2026 on first sync. Free (no DataForSEO credit). Unlike AI Visibility below (which
+  tracks brand-name mentions in AI chat answers), this is the site's own pages' real
+  click/impression data from Google itself — worth a glance once a site has meaningful GSC
+  traffic, as a free secondary signal alongside the existing Organic positions/pages cards. A
+  brand-new site with low query volume won't show much here yet. v2.20.3 adds an Alerts tab
+  (sharp swings in AI clicks/share, pages entering or dropping out of AI answers) and an "AI
+  shows it, few click" group under Insights' Optimization opportunities — the same kind of
+  cheap win as the GSC Rank Tracker's CTR gap column above (rewrite a title/meta rather than
+  chase new keywords), just for AI Overviews/AI Mode specifically.
+- **GMB Rank Tracker — client access links & own Google Cloud project** (v2.20.3) — generates a
+  page you can send a business owner so they can grant you Manager access to their own Google
+  Business Profile (Settings lists and can revoke these links; pending invitations show up
+  there too), and an option to run Google Business Profile calls through your own Google Cloud
+  project instead of the shared one (150 calls/min vs. 20/min). **Why it matters:** only
+  relevant once a rented site's business owner needs to connect their own Google account so you
+  can see the live Performance data (calls, clicks, direction requests) already flagged under
+  GMB Rank Tracker above — this just makes getting that access less awkward than trading
+  passwords. It's account-management plumbing, not a ranking signal on its own; skip it for
+  sites where you already control the Business Profile directly.
 - **AI Visibility** (v2.8.0, agent actions v2.10.0, exports/client report v2.9.0) — tracks
   brand/business share of voice in AI chat answers (ChatGPT, Gemini, etc.) against named
   competitors. More useful for established brands people ask AI assistants about by name
