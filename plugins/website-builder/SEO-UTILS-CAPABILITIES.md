@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-12-22 — covered through **v2.20.3** (reviewed v2.20.3).
+**Last reviewed:** 2026-12-25 — covered through **v2.21.0** (reviewed v2.21.0).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -70,9 +70,13 @@ two-root setup) was double-counting that page's GSC/GA4 traffic in Structure ›
 skewing which fixes looked highest-value (fixed v2.20.2); and an orphan URL that was just a
 parameter variant of a linked page (e.g. `/?s=lamp`) could wrongly inherit that page's
 traffic and jump to the top of "Fix these first" (fixed v2.20.0). If an older crawl's
-prioritization looked off, re-run it rather than trusting the ranking as-is.
+prioritization looked off, re-run it rather than trusting the ranking as-is. v2.21.0 adds
+seven more checks (mistyped link addresses, pages linked only with nofollow, nosnippet pages,
+canonical tags outside `<head>`, multiple title tags, canonical chains/loops, and
+robots.txt-blocked scripts/styles) plus a check for JS/CSS files over 2MB uncompressed — more
+of the same boring-but-ranking-capping technical debt this tool already catches for free.
 
-### GMB Rank Tracker — Google Business Profile performance data & alerts (v2.18.0)
+### GMB Rank Tracker — Google Business Profile performance data & alerts (v2.18.0, reply to reviews v2.21.0)
 Connect a Google account and GMB Rank Tracker shows live Business Profile results next to
 grid ranks: calls, website clicks, direction requests, profile views, a Performance tab, an
 Actions (30 days) column, how many searches surfaced the profile, reviews, and profile-edit
@@ -80,7 +84,10 @@ history — a profile can be tracked for this data without running rank tracking
 alerts (falling actions, a low-star review, a profile change) can email or webhook through a
 new automation trigger. GMB PDF/HTML reports can include this data, with a results-only
 PDF/CSV/Excel export and a toggle for whether client-published reports show it. All of it is
-also readable through MCP/AI-app actions.
+also readable through MCP/AI-app actions. As of v2.21.0, the Performance tab also lets you
+reply to, edit, or delete replies to Google reviews directly — at no credit cost, with an
+optional AI-drafted first reply (your own AI provider) that posts only when you click Post
+reply.
 
 **Why it matters:** this is the first time GMB Rank Tracker ties grid/Local-Pack position to
 the thing that actually pays the bills — calls, website clicks, and direction requests — in
@@ -89,7 +96,10 @@ credit). On a rank-and-rent site, "we hold position 2 in the pack" is a weak pit
 position 2 and it generated 40 calls this month" is the pitch, and the client-report toggle
 makes that easy to hand to a renting client. The alerts also catch a bad review or an
 unauthorized profile edit — a known way a competitor or a Google-suggested edit quietly
-costs a month of calls — before it shows up as an unexplained rank or traffic drop.
+costs a month of calls — before it shows up as an unexplained rank or traffic drop. Replying
+to reviews is itself a known local-ranking and trust signal, and now that it can be done from
+the same screen as grid tracking and review alerts, there's no excuse to let a review sit
+unanswered on a rented site.
 
 ### Keyword metrics source selector (v2.4.0, extended v2.5.0)
 Six selectable DataForSEO sources: `labs` (default, cheapest, has gaps), `google_ads`
@@ -281,6 +291,20 @@ silently failed to show up as usable.
 
 ## Lower priority / situational
 
+- **Cloro — second paid source for live Google results pages** (v2.21.0) — a new alternative
+  to DataForSEO, selectable in Organic Rank Tracker, SERP Extractor, SERP Clustering, N.A.P
+  Finder, Content Struct, Bulk Google PAA, the LLM Rank Tracker's Google AI Overview, and live
+  lookups like Check SERP. Needs Andy's own Cloro API key (Settings › Services › Cloro API)
+  and runs on its own Cloro credits, shown before each run. **Why it matters, and why it's not
+  higher yet:** DataForSEO now force-bills its poisoned-result check on every live SERP lookup
+  and Organic Rank Tracker run (see Surface globally above) — Cloro is a separate vendor with
+  separate pricing, so it might dodge that specific surcharge and come out cheaper for the
+  same rank check. That's untested. Before relying on it for any Ontario site: (1) confirm
+  Cloro actually supports Canadian/Ontario locations rather than silently substituting
+  US/default results — an unverified new source is exactly the kind of thing that can produce
+  the "looks real but isn't" trap already flagged for `labs` and the pre-v2.18.0 location bug
+  above — and (2) run a side-by-side cost comparison against DataForSEO on a couple of real
+  keywords before switching anything over.
 - **AI Search in Search Console** (v2.20.0, alerts & opportunity signal v2.20.3) — a new tab
   next to Performance showing Google's own figures for the site's presence in AI Overviews and
   AI Mode (clicks, impressions, CTR, share of totals) by page/country/device/date, backfilled
