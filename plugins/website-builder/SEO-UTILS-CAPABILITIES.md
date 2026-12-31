@@ -3,7 +3,7 @@
 Running notes on SEO Utils features that materially affect ranking work, built from the
 changelog at https://help.seoutils.app/changelog.
 
-**Last reviewed:** 2026-12-25 — covered through **v2.21.0** (reviewed v2.21.0).
+**Last reviewed:** 2026-12-31 — covered through **v2.22.0** (reviewed v2.22.0).
 
 Maintained by a scheduled cloud routine that re-reads the changelog every 3 days. When new
 releases land, the routine appends what matters here and bumps the "Last reviewed" line
@@ -282,6 +282,24 @@ disabled, keywords you'd just changed, or a report you'd deleted or moved. If a 
 charge looked unexplained right around editing a schedule or report before Dec 21, 2026, this
 is why.
 
+**Historical defect, now fixed (v2.22.0):** keywords containing commas, plus signs, or percent
+signs could be split, altered, or sent incorrectly to DataForSEO — silently corrupting the
+keyword that actually got looked up, with no error to flag it. If a keyword list for a local
+market used any of those characters (a "+" in a phrase, a comma in how a town/region was
+entered, etc.) and came back with an oddly low volume or no data before Dec 28, 2026, re-check
+it rather than trusting the stored result — this is the same "looks like zero demand but isn't"
+trap already flagged for the `labs` source above.
+
+**Historical defect, now fixed (v2.22.0):** a period-over-period comparison (e.g. GSC Rank
+Tracker's Before/after tab, GMB Progress) could show a misleading change when only part of the
+earlier period actually had data, instead of saying the comparison was incomplete. If a
+before/after comparison on a site with a short history showed a bigger swing than expected
+before Dec 28, 2026, re-check it rather than treating it as a real ranking or traffic move.
+
+**Worth knowing (v2.22.0):** a bug in SERP Clustering used the wrong column internally in a way
+that could cost more than intended on a clustering run. Now fixed — flagged in case a past
+clustering run's DataForSEO cost looked unexpectedly high.
+
 **Worth knowing (v2.20.3):** SEO Utils' own MCP server config for URL/HTTP-based AI apps was
 missing its transport name, which made Claude Code skip the server entirely instead of
 connecting to it — fixed now. Relevant if an SEO Utils MCP connection from Claude Code ever
@@ -304,7 +322,12 @@ silently failed to show up as usable.
   US/default results — an unverified new source is exactly the kind of thing that can produce
   the "looks real but isn't" trap already flagged for `labs` and the pre-v2.18.0 location bug
   above — and (2) run a side-by-side cost comparison against DataForSEO on a couple of real
-  keywords before switching anything over.
+  keywords before switching anything over. **v2.22.0 fixed early reliability bugs:** Cloro was
+  returning no results for mobile searches past position 30 and failing outright on free Cloro
+  accounts, and the Organic Rank Tracker could keep a stale rank when Cloro supplied a page's
+  real address late. Those are fixed now, but the core open question — whether Cloro actually
+  supports Canadian/Ontario locations correctly rather than silently substituting US/default
+  results — is still untested; confirm that before relying on it for any Ontario site.
 - **AI Search in Search Console** (v2.20.0, alerts & opportunity signal v2.20.3) — a new tab
   next to Performance showing Google's own figures for the site's presence in AI Overviews and
   AI Mode (clicks, impressions, CTR, share of totals) by page/country/device/date, backfilled
